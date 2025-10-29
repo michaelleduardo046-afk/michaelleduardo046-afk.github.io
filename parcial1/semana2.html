@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcial 1 - Semana 2</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #111;
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    header p {
+      font-weight: 300;
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+    section {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #111;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+    section h2 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #666;
+      padding-bottom: 0.3rem;
+    }
+    .contenido-apunte {
+      margin-bottom: 1.5rem;
+    }
+    .contenido-apunte h4 {
+      margin-bottom: 0.5rem;
+      color: #bbb;
+    }
+    .contenido-apunte ul {
+      margin-left: 1.2rem;
+      list-style: square;
+    }
+    pre {
+      background: #000;
+      padding: 0.8rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      border: 1px solid #333;
+    }
+    code {
+      font-family: monospace;
+      color: #80ff80;
+    }
+    .imagen-apunte {
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .imagen-apunte img {
+      max-width: 40%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #333;
+      display: inline-block;
+    }
+    .video {
+      margin-top: 1.5rem;
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #222;
+    }
+    .video h4 {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .video iframe {
+      width: 100%;
+      height: 280px;
+      border-radius: 8px;
+    }
+    .video a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      background: #666;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .video a:hover {
+      background: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: #111;
+      border-top: 1px solid #222;
+      opacity: 0.7;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Parcial 1 - Semana 2</h1>
+    <p>MICHAELL EDUARDO ESTRADA CRUZ · PROGRAMACION · 5AV</p>
+  </header>
+
+  <section>
+    <h2>Introducción a PHP</h2>
+
+    <div class="contenido-apunte">
+      <h4>1. ¿Qué son los comentarios en PHP?</h4>
+      <p>Los comentarios en PHP son fragmentos de texto que escribimos dentro del código, pero que el intérprete de PHP ignora al momento de ejecutar el programa. Su función principal es servir como documentación para el programador o para otras personas que lean el código en el futuro. Los comentarios permiten explicar qué hace un bloque de código, aclarar su funcionamiento o simplemente dejar recordatorios. Hay tres formas de hacer comentarios en PHP:</p>
+      <pre><code>&lt;?php
+// Comentario de una línea
+# También comentario de una línea
+/* Comentario
+   de varias líneas */
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>2. ¿Qué es la concatenación en PHP?</h4>
+      <p>La concatenación en PHP es el proceso mediante el cual podemos unir o juntar cadenas de texto (strings). Esto se realiza utilizando el operador de punto (.). También existe el operador .= que nos permite concatenar una cadena directamente con una variable y actualizar su contenido. Es una herramienta fundamental cuando necesitamos mostrar mensajes personalizados o combinar información proveniente de variables con texto fijo.</p>
+      <pre><code>&lt;?php
+$nombre = "Michell";
+$saludo = "Hola " . $nombre;
+echo $saludo; // Resultado: Hola Michell
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>3. ¿Qué son las variables en PHP?</h4>
+      <p>Las variables en PHP son espacios de memoria nombrados que se utilizan para almacenar datos. En este lenguaje siempre comienzan con el símbolo $ seguido del nombre de la variable. El valor de una variable puede cambiar durante la ejecución del programa, de ahí su nombre. Las variables pueden contener diferentes tipos de datos como números, texto, arreglos, objetos, entre otros. Son la base de cualquier programa porque permiten manipular información de forma dinámica.</p>
+      <pre><code>&lt;?php
+$edad = 20;
+$nombre = "Eduardo";
+echo "Soy $nombre y tengo $edad años.";
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>4. ¿Qué son las expresiones en PHP?</h4>
+      <p>Una expresión en PHP es cualquier combinación válida de valores, variables, constantes, operadores y funciones que el intérprete puede evaluar y dar como resultado un valor. Por ejemplo, una suma, una comparación o incluso una llamada a función son expresiones. Las expresiones son fundamentales porque constituyen las piezas que forman las sentencias y, por tanto, la lógica de los programas.</p>
+      <pre><code>&lt;?php
+$resultado = (5 + 3) * 2; // Da 16
+echo $resultado;
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>5. ¿Qué son los operadores en PHP?</h4>
+      <p>Los operadores son símbolos que le indican a PHP que debe realizar una acción. Existen operadores para cálculos matemáticos, comparaciones, concatenación de cadenas, manejo de arrays y mucho más.</p>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>6. ¿Qué es la precedencia de operadores?</h4>
+      <p>La precedencia de operadores es el orden en el que PHP evalúa los operadores cuando se encuentran en una misma expresión. Esto es importante porque determina el resultado final de la operación. Por ejemplo, la multiplicación y la división tienen mayor precedencia que la suma y la resta, por lo que se ejecutan primero. También se puede modificar este orden usando paréntesis, lo que permite controlar cómo queremos que se evalúe una expresión compleja.</p>
+      <pre><code>&lt;?php
+$x = 2 + 3 * 4; // Resultado 14
+$y = (2 + 3) * 4; // Resultado 20
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>7. Operadores aritméticos</h4>
+      <p>Los operadores aritméticos en PHP se utilizan para realizar operaciones matemáticas básicas. Con ellos podemos sumar, restar, multiplicar, dividir, obtener el residuo de una división (módulo) o calcular potencias. Son operadores muy usados cuando se trabaja con números, ya sea para cálculos simples o en sistemas más complejos que requieren fórmulas matemáticas.</p>
+      <ul>
+        <li>+ / Suma</li>
+        <li>- / Resta</li>
+        <li>* / Multiplicación</li>
+        <li>/ División</li>
+        <li>% / Módulo (residuo)</li>
+        <li>** / Potencia</li>
+      </ul>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>8. Operadores de asignación</h4>
+      <p>Estos operadores permiten asignar valores a variables. El más común es el signo igual =, que guarda un valor dentro de una variable. Sin embargo, PHP también ofrece operadores de asignación combinados, como += o -=, que además de asignar realizan una operación matemática con el valor existente en la variable. Esto hace que el código sea más corto y fácil de leer.</p>
+      <pre><code>&lt;?php
+$x = 10;
+$x += 5; // Ahora $x es 15
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>9. Operadores de comparación</h4>
+      <p>Los operadores de comparación sirven para comparar dos valores y devolver un resultado booleano, es decir, true o false. Con ellos podemos saber si dos valores son iguales, diferentes, mayores, menores o si incluso son idénticos en tipo y valor. Son muy importantes en la programación porque permiten tomar decisiones en estructuras de control como if o while.</p>
+      <div class="imagen-apunte">
+        <img src="../semana/operadorescomp.png" alt="operador log">
+      </div>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>10. Operadores de incremento/decremento</h4>
+      <p>Estos operadores permiten aumentar o disminuir en una unidad el valor de una variable numérica. El incremento se hace con ++ y el decremento con --. Además, existen dos formas de usarlos: en pre (antes de la variable) y en post (después de la variable). En el caso del pre, la variable cambia antes de ser evaluada, mientras que en el post se evalúa primero y después se incrementa o decrementa.</p>
+      <div class="imagen-apunte">
+        <img src="../semana/operadoresincre.png" alt="operador incremento log">
+      </div>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>11. Operadores lógicos</h4>
+      <p>Los operadores lógicos se utilizan para combinar o modificar condiciones que devuelven valores booleanos. Los más comunes son && (AND), || (OR) y ! (NOT). También existe xor, que devuelve verdadero solo si una de las condiciones es verdadera, pero no ambas. Estos operadores son clave en la programación condicional, pues permiten evaluar varias expresiones al mismo tiempo para decidir qué camino tomará el programa.</p>
+      <div class="imagen-apunte">
+        <img src="../semana/operadoreslog.png" alt="operador logico logo">
+      </div>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>12. Operadores para strings</h4>
+      <p>PHP ofrece operadores que trabajan directamente con cadenas de texto. El más importante es el punto (.), que se usa para concatenar o unir dos cadenas. Otro es .= que permite concatenar y, al mismo tiempo, reasignar el valor en una variable. Estos operadores son muy usados cuando se necesita construir mensajes, direcciones de correo o generar contenido dinámico para mostrar al usuario.</p>
+      <div class="imagen-apunte">
+        <img src="../semana/operadorstring.png" alt="operador string logo">
+      </div>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>13. Operadores para arrays</h4>
+      <p>Estos operadores permiten trabajar con arreglos (arrays) de una forma especial. Por ejemplo, con + se pueden unir dos arrays; con == y === se puede comparar si dos arrays son iguales en valores o idénticos en valores y tipos, respectivamente. También existen operadores para verificar si los arrays son distintos. Estos operadores facilitan mucho la comparación y manipulación de estructuras de datos más complejas.</p>
+      <div class="imagen-apunte">
+        <img src="../semana/operadorarray.png" alt="operador array logo">
+      </div>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>14. Operadores de tipo</h4>
+      <p>Los operadores de tipo permiten verificar o convertir el tipo de una variable. Por ejemplo, (int) convierte un valor en entero, (string) lo convierte en cadena y (array) en un arreglo. Además, instanceof se usa para comprobar si un objeto pertenece a una clase determinada. Esto resulta útil en programación orientada a objetos y cuando se necesita asegurar que los datos tienen el tipo correcto antes de manipularlos.</p>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>15. Estructuras de control</h4>
+      <p>Las estructuras de control son instrucciones que permiten dirigir el flujo de ejecución de un programa. Es decir, permiten decidir si ciertas líneas de código se ejecutan o no, o incluso repetirlas varias veces. Ejemplos de estructuras de control en PHP son las condicionales como if y switch, y los bucles como while, for y foreach. Sin estas estructuras, los programas serían lineales y no podrían reaccionar a distintas condiciones.</p>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>16. Sentencia if</h4>
+      <p>La sentencia if es una estructura de control que permite ejecutar un bloque de código solo si una condición se cumple. Si la condición es verdadera, el programa ejecuta las instrucciones dentro del if. Opcionalmente se puede añadir else para ejecutar otro bloque de código en caso de que la condición no se cumpla. También se pueden usar varios elseif para evaluar múltiples condiciones.</p>
+      <pre><code>&lt;?php
+$edad = 18;
+if ($edad >= 18) {
+  echo "Eres mayor de edad";
+} else {
+  echo "Eres menor de edad";
+}
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>17. Sintaxis alternativa de estructuras de control</h4>
+      <p>PHP ofrece una sintaxis alternativa para estructuras como if, for y while. En lugar de usar llaves {}, se emplea dos puntos : al inicio del bloque y una palabra clave especial al final, como endif;, endfor; o endforeach;. Esta sintaxis es muy usada en proyectos donde PHP se mezcla con HTML, porque hace que el código sea más limpio y fácil de leer.</p>
+      <pre><code>&lt;?php if ($edad >= 18): ?&gt;
+  &lt;p&gt;Eres mayor de edad&lt;/p&gt;
+&lt;?php else: ?&gt;
+  &lt;p&gt;Eres menor de edad&lt;/p&gt;
+&lt;?php endif; ?&gt;</code></pre>
+    </div>
+
+    <div class="video">
+      <h4>Explicacion De Codigos</h4>
+      <a href="https://youtu.be/y54LRvcU5vM?si=nmS8_3c44khyz6A-" target="_blank">Ver mi video gg</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mis Apuntes · Todos los derechos reservados</p> 
+  </footer>
+</body>
+</html>

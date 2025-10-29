@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcial 2 - Semana 1</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #111;
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    header p {
+      font-weight: 300;
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+    section {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #111;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+    section h2 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #666;
+      padding-bottom: 0.3rem;
+    }
+    .contenido-apunte {
+      margin-bottom: 1.5rem;
+    }
+    .contenido-apunte h4 {
+      margin-bottom: 0.5rem;
+      color: #bbb;
+    }
+    .contenido-apunte ul {
+      margin-left: 1.2rem;
+      list-style: square;
+    }
+    pre {
+      background: #000;
+      padding: 0.8rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      border: 1px solid #333;
+    }
+    code {
+      font-family: monospace;
+      color: #80ff80;
+    }
+    .imagen-apunte {
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .imagen-apunte img {
+      max-width: 40%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #333;
+      display: inline-block;
+    }
+    .video {
+      margin-top: 1.5rem;
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #222;
+    }
+    .video h4 {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .video iframe {
+      width: 100%;
+      height: 280px;
+      border-radius: 8px;
+    }
+    .video a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      background: #666;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .video a:hover {
+      background: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: #111;
+      border-top: 1px solid #222;
+      opacity: 0.7;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Parcial 2 - Semana 1</h1>
+    <p>MICHAELL EDUARDO ESTRADA CRUZ · PROGRAMACIÓN · 5AV</p>
+  </header>
+
+ <section class="mt-4">
+    <h2 class="titulo-seccion">Apuntes de PHP</h2>
+
+    <!-- 1. Crear Base de Datos y Tabla Automática -->
+    <div class="contenido-apunte">
+        <h3>1.COLORES</h3>
+        <p>Este código se conecta a MySQL, crea la base de datos si no existe, crea una tabla y muestra su contenido usando Bootstrap.</p>
+        <pre><code>
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+$host = "localhost";
+$user = "root";
+$password = "root"; 
+$database = "nombre_bd";
+
+$conexion = new mysqli($host, $user, $password);
+
+if ($conexion->connect_error) {
+    die("Error de conexión: " . $conexion->connect_error);
+}
+
+// Crear base de datos si no existe
+$conexion->query("CREATE DATABASE IF NOT EXISTS $database CHARACTER SET utf8 COLLATE utf8_general_ci");
+
+// Seleccionar la base de datos
+$conexion->select_db($database);
+
+// Crear tabla si no existe
+$tabla_sql = "CREATE TABLE IF NOT EXISTS tabla_colores (
+    id INT(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    color VARCHAR(50) NOT NULL,
+    descripcion VARCHAR(255) NULL
+)";
+$conexion->query($tabla_sql);
+
+// Obtener los datos para mostrar
+$resultado = $conexion->query("SELECT * FROM tabla_colores");
+?>
+        </code></pre>
+
+        <p><strong>Para qué sirve:</strong></p>
+        <ul>
+            <li>Habilitar reportes de errores</li>
+            <li>Conectarse al servidor MySQL</li>
+            <li>Crear base de datos automáticamente</li>
+            <li>Crear una tabla solo si no existe</li>
+            <li>Mostrar datos con clases de Bootstrap</li>
+        </ul>
+    </div>
+
+    <!-- 2. Sistema Login/Registro (ZIP) -->
+    <div class="contenido-apunte">
+        <h3>2. yt_form</h3>
+        <p>Este proyecto permite registrar usuarios, iniciar sesión y bloquear páginas hasta que el usuario esté autenticado.</p>
+
+        <p><strong>Archivos importantes:</strong></p>
+        <ul>
+            <li><b>conexion.php</b>: establece la conexión con MySQL.</li>
+            <li><b>registro.php</b>: formulario para crear cuenta.</li>
+            <li><b>agregar_usuario.php</b>: inserta el usuario en la BD.</li>
+            <li><b>login.php</b>: valida correo y contraseña.</li>
+            <li><b>usuario.php</b>: página privada, solo entra logeado.</li>
+            <li><b>restringido.php</b>: mensaje si no has iniciado sesión.</li>
+            <li><b>cerrar.php</b>: cierra sesión y borra la variable.</li>
+        </ul>
+
+        <p><strong>Código básico de sesión:</strong></p>
+        <pre><code>
+session_start();
+
+if (!isset($_SESSION['usuario'])) {
+    header("Location: restringido.php");
+    exit;
+}
+        </code></pre>
+
+        <p><strong>Explicación:</strong></p>
+        <ul>
+            <li><b>session_start()</b>: inicia sesión para poder guardar variables.</li>
+            <li><b>$_SESSION</b>: almacena información del usuario conectado.</li>
+            <li><b>header()</b>: redirige a otra página.</li>
+            <li><b>exit</b>: detiene el código para evitar accesos ocultos.</li>
+        </ul>
+
+        <p>Este sistema se usa mucho en páginas reales como:</p>
+        <ul>
+            <li>paneles de administración</li>
+            <li>perfiles privados</li>
+            <li>tiendas en línea</li>
+            <li>foros y dashboards</li>
+        </ul>
+    </div>
+
+</section>
+
+
+    <div class="video">
+      <h4>explicacion codigos</h4>
+      <a href="https://youtu.be/QgxrgF0Josg?si=u1DV7jN76hlXHA0i" target="_blank">Ver mi video gg</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mis Apuntes · Todos los derechos reservados</p>  
+  </footer>
+</body>
+</html>

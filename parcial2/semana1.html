@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcial 2 - Semana 1</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #111;
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    header p {
+      font-weight: 300;
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+    section {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #111;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+    section h2 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #666;
+      padding-bottom: 0.3rem;
+    }
+    .contenido-apunte {
+      margin-bottom: 1.5rem;
+    }
+    .contenido-apunte h4 {
+      margin-bottom: 0.5rem;
+      color: #bbb;
+    }
+    .contenido-apunte ul {
+      margin-left: 1.2rem;
+      list-style: square;
+    }
+    pre {
+      background: #000;
+      padding: 0.8rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      border: 1px solid #333;
+    }
+    code {
+      font-family: monospace;
+      color: #80ff80;
+    }
+    .imagen-apunte {
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .imagen-apunte img {
+      max-width: 40%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #333;
+      display: inline-block;
+    }
+    .video {
+      margin-top: 1.5rem;
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #222;
+    }
+    .video h4 {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .video iframe {
+      width: 100%;
+      height: 280px;
+      border-radius: 8px;
+    }
+    .video a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      background: #666;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .video a:hover {
+      background: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: #111;
+      border-top: 1px solid #222;
+      opacity: 0.7;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Parcial 2 - Semana 1</h1>
+    <p>MICHAELL EDUARDO ESTRADA CRUZ · PROGRAMACIÓN · 5AV</p>
+  </header>
+
+  <section>
+
+    <div class="contenido-apunte">
+      <h4>1. Sentencia while</h4>
+      <p>La sentencia while en PHP permite repetir un bloque de código mientras se cumpla una condición lógica.
+      Es un bucle que evalúa la condición antes de ejecutar el código, por lo tanto, si la condición es falsa desde el inicio, el ciclo no se ejecuta ni una sola vez.
+      <br><br>
+      Este tipo de estructura se usa cuando no sabemos cuántas veces se repetirá el bloque, es decir, depende de una condición que puede cambiar durante la ejecución.</p>
+      <pre><code>&lt;?php
+  $i = 1;
+  while ($i <= 5) {
+    echo "Número: $i &lt;br&gt;";
+    $i++;
+  }
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>2. Sentencia do...while</h4>
+      <p>El bucle do..while es muy parecido al while, pero tiene una diferencia importante: primero ejecuta el código y después evalúa la condición.
+       <br><br>
+        Esto significa que el bloque de instrucciones siempre se ejecuta al menos una vez, aunque la condición sea falsa desde el principio.</p>
+      <pre><code>&lt;?php
+  $i = 1;
+  do {
+    echo "Valor: $i &lt;br&gt;";
+    $i++;
+  } while ($i &lt;= 5);
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>3. Sentencia for</h4>
+      <p>El bucle for se usa cuando sabemos exactamente cuántas veces queremos repetir un bloque de código.
+      Se compone de tres partes dentro de los paréntesis:
+<br><br>
+Inicialización (por ejemplo, $i = 0),
+<br><br>
+Condición (por ejemplo, $i < 10),
+<br><br>
+Incremento o decremento (por ejemplo, $i++).
+<br><br>
+El for es uno de los ciclos más utilizados para recorrer números, generar tablas o repetir acciones controladas.</p>
+      <pre><code>&lt;?php
+  for ($i = 1; $i &lt;= 5; $i++) {
+    echo "Iteración: $i &lt;br&gt;";
+  }
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>4. Sentencia foreach</h4>
+      <p>El bucle foreach se usa para recorrer arrays fácilmente.
+        <br><br>
+     A diferencia de los otros bucles, foreach no necesita usar un contador o índice, sino que recorre cada elemento del arreglo automáticamente.
+    Puede recorrer tanto arrays indexados (numéricos) como asociativos (con llaves de texto).</p>
+      <pre><code>&lt;?php
+  $colores = array("Rojo", "Verde", "Azul");
+  foreach ($colores as $color) {
+    echo "Color: $color &lt;br&gt;";
+  }
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>5. ¿Qué son los arrays?</h4>
+      <p>Un array (o matriz) es una estructura de datos que permite almacenar varios valores dentro de una misma variable.
+      En lugar de tener muchas variables individuales, podemos guardar múltiples elementos y acceder a ellos fácilmente..</p>
+      <pre><code>&lt;?php
+  $frutas = array("Manzana", "Banana", "Naranja");
+  echo $frutas[0]; // Imprime: Manzana
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>6. Sentencia $_POST</h4>
+      <p>La variable superglobal $_POST permite recibir los datos enviados desde un formulario HTML mediante el método POST.
+        <br> 
+    Este método envía la información de forma oculta (no se muestra en la URL), por lo que es más seguro cuando se manejan datos confidenciales, como contraseñas.
+    Se utiliza mucho en formularios de registro, inicio de sesión, encuestas, etc.</p>
+      <pre><code>&lt;form method="post"&gt;
+  &lt;input type="text" name="nombre"&gt;
+  &lt;input type="submit"&gt;
+&lt;/form&gt;
+
+&lt;?php
+  if ($_POST) {
+    echo "Hola, " . $_POST['nombre'];
+  }
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>7. Sentencia $_GET</h4>
+      <p>La variable superglobal $_GET también sirve para recibir información desde un formulario o desde la URL, pero a diferencia de POST, los datos sí se muestran en la barra de direcciones.
+        <br><br>
+   Se utiliza cuando no hay problema en mostrar los datos públicamente, como en búsquedas o filtros.</p>
+      <pre><code>&lt;?php
+  // URL: pagina.php?nombre=Michell
+  echo "Tu nombre es: " . $_GET['nombre'];
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>8. Sentencia isset()</h4>
+      <p>La función isset() se usa para verificar si una variable está definida y tiene un valor distinto de null.
+     Es fundamental en PHP porque evita errores al intentar usar una variable que no existe.
+     Se usa comúnmente para comprobar si un formulario fue enviado o si un dato está disponible.</p>
+      <pre><code>&lt;?php
+  if (isset($_POST['nombre'])) {
+    echo "El nombre es: " . $_POST['nombre'];
+  } else {
+    echo "No se envió el nombre.";
+  }
+?&gt;</code></pre>
+    </div>
+
+    <div class="contenido-apunte">
+      <h4>9. Sentencia PDO</h4>
+      <p>PDO (PHP Data Objects) es una interfaz que permite conectar PHP con diferentes bases de datos (como MySQL, SQLite, PostgreSQL, entre otras).
+    <br><br>
+        A diferencia de las funciones antiguas (mysql_connect), PDO es más seguro, más flexible y permite usar consultas preparadas, que protegen contra inyecciones SQL.
+        También facilita cambiar de base de datos sin modificar mucho el código</p>
+      <pre><code>&lt;?php
+  try {
+    $conexion = new PDO("mysql:host=localhost;dbname=escuela", "root", "");
+    echo "Conexión exitosa";
+  } catch (PDOException $e) {
+    echo "Error: " . $e-&gt;getMessage();
+  }
+?&gt;</code></pre>
+    </div>
+
+    <div class="video">
+      <h4>explicacion codigos</h4>
+      <a href="https://youtu.be/jHHGEMb4NV0?si=ciWCCphnQviQUpde" target="_blank">Ver mi video gg</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mis Apuntes · Todos los derechos reservados</p> 
+  </footer>
+</body>
+</html>
